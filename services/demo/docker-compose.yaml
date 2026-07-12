@@ -1,0 +1,30 @@
+services:
+  obs-demo-service:
+    image: obs-demo-service:latest
+    ports:
+      - "${SERVICE_PORT}:8080"
+    environment:
+      - SPRING_PROFILES_ACTIVE=dev
+      - OTEL_EXPORTER_OTLP_ENDPOINT=${OTEL_COLLECTOR_URL}
+      - OTEL_EXPORTER_OTLP_PROTOCOL=grpc
+      - OTEL_EXPERIMENTAL_CONFIG_FILE=otel-config.yaml
+      - OTEL_RESOURCE_ATTRIBUTES=service.name=${OTEL_SERVICE_NAME},deployment.environment=${OTEL_DEPLOYMENT_ENV}
+      - OTEL_LOGS_EXPORTER=none
+      - OTEL_INSTRUMENTATION_COMMON_DEFAULT_ENABLED=true
+      - OTEL_INSTRUMENTATION_JDBC_DATA_SOURCE_VALUES_ENABLED=true
+      - OTEL_INSTRUMENTATION_HTTP_SERVER_CAPTURE_REQUEST_HEADERS="X-Synthetic-Test"
+      - OTEL_HTTP_SERVER_CAPTURE_REQUEST_HEADERS="X-Synthetic-Test"
+      - SPRING_DATASOURCE_URL=jdbc:postgresql://$${PG_HOST}:$${PG_PORT}/$${PG_DB}
+      - SPRING_DATASOURCE_USERNAME=$${PG_USER}
+      - SPRING_DATASOURCE_PASSWORD=$${PG_PASS}
+      - MANAGEMENT_OTLP_METRICS_EXPORT_ENABLED=false
+    env_file:
+      - path: ./docker/kafka/.env
+        required: true
+      - path: ./docker/postgres/.env
+        required: true
+
+networks:
+  default:
+    external:
+      name: obs-demo-net

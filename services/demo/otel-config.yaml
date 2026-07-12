@@ -1,0 +1,42 @@
+file_format: "1.0-rc.2"
+
+resource:
+  attributes:
+    - name: service.name
+      value: obs-demo-service
+
+instrumentation/development:
+  general:
+    http:
+      server:
+        request_captured_headers:
+          - x-synthetic-test
+
+tracer_provider:
+  processors:
+    - batch:
+        exporter:
+          console:
+
+meter_provider:
+  readers:
+    - periodic:
+        interval: 10000
+        exporter:
+          console:
+  views:
+    - selector:
+        instrument_name: http.server.request.duration
+      stream:
+        attribute_keys:
+          included:
+            - http.route
+            - http.request.method
+            - http.response.status_code
+            - error.type
+            - network.protocol.name
+            - network.protocol.version
+            - url.scheme
+            - http.request.header.x_synthetic_test
+            - http.request.header.x-synthetic-test
+

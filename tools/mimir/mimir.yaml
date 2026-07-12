@@ -1,0 +1,29 @@
+target: all
+
+multitenancy_enabled: false
+
+server:
+  http_listen_address: 0.0.0.0
+  http_listen_port: 9009
+  grpc_listen_address: 0.0.0.0
+  grpc_listen_port: 9010
+
+common:
+  storage:
+    backend: filesystem
+    filesystem:
+      dir: /data/mimir/shared # <-- Moved off /tmp
+
+ingester:
+  ring:
+    kvstore:
+      store: inmemory
+    replication_factor: 1
+
+blocks_storage:
+  backend: filesystem
+  filesystem:
+    dir: /data/mimir/blocks # <-- Moved off /tmp
+
+compactor:
+  data_dir: /data/mimir/compactor # <-- Moved off /tmp

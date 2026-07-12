@@ -1,0 +1,16 @@
+data/*
+!data/.gitkeep
+
+services/data
+tools/alloy/config.river.orig
+event-lib
+.DS_Store
+.idea/
+tools/.env
+tools/grafana/terraform/.terraform
+tools/grafana/terraform/.terraform.lock.hcl
+tools/grafana/terraform/terraform.tfstate
+tools/grafana/terraform/terraform.tfstate.backup
+
+### VS Code ###
+.vscode/

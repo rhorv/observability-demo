@@ -1,0 +1,68 @@
+services:
+
+  # Grafana Alloy (The collector engine)
+  alloy:
+    image: grafana/alloy:latest
+    container_name: grafana-alloy
+    volumes:
+      - ./alloy/config.river:/etc/alloy/config.river:ro
+    ports:
+      - "${ALLOY_GRPC_PORT}:4317" # OTLP gRPC receiver
+      - "${ALLOY_HTTP_PORT}:4318" # OTLP HTTP receiver
+      - "${ALLOY_UI_PORT}:12345" # Alloy UI status page
+    # UPDATED COMMAND LINE BELOW:
+    command: run --server.http.listen-addr=0.0.0.0:12345 --storage.path=/tmp/alloy-system /etc/alloy/config.river
+    depends_on:
+      - mimir
+      - tempo
+
+  mimir:
+    image: grafana/mimir:latest
+    container_name: mimir
+    command: ["-config.file=/etc/mimir.yaml"]
+    volumes:
+      - ./mimir/mimir.yaml:/etc/mimir.yaml:ro
+      - ${MIMIR_HOME}:/data/mimir
+    ports:
+      - "${MIMIR_PORT}:9009"
+
+  # Tempo (Traces Backend)
+  tempo:
+    image: grafana/tempo:latest
+    container_name: tempo
+    command: ["-config.file=/etc/tempo.yaml"]
+    volumes:
+      - ./tempo/tempo.yaml:/etc/tempo.yaml:ro
+    ports:
+      - "${TEMPO_UI_PORT}:3200" # Tempo HTTP API
+
+  # Grafana (Visualizer Dashboard)
+  grafana:
+    image: grafana/grafana:latest
+    container_name: grafana
+    ports:
+      - "${GRAFANA_UI_PORT}:3000"
+    environment:
+      - GF_PLUGINS_PREINSTALL_SYNC=marcusolsson-dynamictext-panel
+      - GF_AUTH_ANONYMOUS_ENABLED=true
+      - GF_AUTH_ANONYMOUS_ORG_ROLE=Admin
+      # SET UP THE SECURITY TOKEN AUTOMATICALLY ON BOOT HERE:
+      - GF_AUTH_SERVICE_ACCOUNTS_CREATOR_INITIAL_TOKEN=abcdef1234567890secureautomationtokenstring
+    volumes:
+      - ./grafana/grafana-datasources.yaml:/etc/grafana/provisioning/datasources/datasources.yaml:ro
+    depends_on:
+      - mimir
+      - tempo
+
+  loki:
+    image: grafana/loki:latest
+    container_name: grafana-loki
+    volumes:
+      - ${LOKI_HOME}:/loki
+    ports:
+      - "${LOKI_PORT}:3100"
+
+networks:
+  default:
+    external:
+      name: obs-demo-net

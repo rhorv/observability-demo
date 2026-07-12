@@ -1,0 +1,42 @@
+spring:
+  application:
+    name: obs-demo-service
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "health,prometheus"
+  endpoint:
+    health:
+      show-details: always
+  # ADD THIS BLOCK BELOW:
+  metrics:
+    export:
+      prometheus:
+        enabled: true
+    tags:
+      application: "obs-demo-service" # Change this to the exact name used in your var.sla_targets
+#    distribution:
+#      # Configures Micrometer to explicitly generate 100ms, 250ms, 300ms, 500ms, etc.
+#      slo:
+#        http:
+#          server:
+#            requests: "100ms, 200ms, 300ms, 500ms, 1000ms, 5000ms, 10000ms"
+  health:
+    probes:
+      enabled: true
+    status:
+      metric:
+        enabled: true
+  otlp:
+    metrics:
+      export:
+        enabled: false
+
+#management:
+#  otlp:
+#    metrics:
+#      export:
+#        url: http://localhost:4318/v1/metrics
+#        step: 10s
