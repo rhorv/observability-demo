@@ -23,6 +23,9 @@ check-deps: ## Checks the required dependencies
 	@printf "checking for docker permissions ... ";
 	@if [ "`docker ps | grep 'CONTAINER'`" != "" ]; then echo "pass"; else echo "fail"; fi
 
+	@printf "checking for terraform ... ";
+	@if [ "`which terraform`" != "" ]; then echo "found"; else echo "missing"; fi
+
 init: docker-init ## Initializes the project
 
 docker-init: ## Initializes the docker network adapter and creates required directories
@@ -68,6 +71,9 @@ clean: ## Cleans the project
 
 db-migrate: ## Runs migration for the clearing db
 	mvn clean flyway:migrate -Dplugin.dependencies=org.postgresql:postgresql:42.7.2 -Dflyway.locations=filesystem:src/main/resources/db/migration -Dflyway.user=${PG_USER} -Dflyway.password=${PG_PASS} -Dflyway.url=jdbc:postgresql://${PG_HOST}:${PG_PORT}/${PG_DB}
+
+terraform-init: ## Initializes terraform for observability deployment
+	cd terraform && terraform init && cd ..
 
 deploy-monitoring: ## Adds observability
 	cd terraform && \
