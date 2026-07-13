@@ -113,7 +113,7 @@ public class HelloController {
         return "";
     }
 
-    @GetMapping("/media/stored/{id}")
+    @GetMapping("/media/discarded/{id}")
     public String sendMediaDiscarded(@PathVariable String id) {
 
         MediaDiscardedEvent event = new MediaDiscardedEvent(id);
