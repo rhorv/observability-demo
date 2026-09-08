@@ -43,7 +43,7 @@ services:
     ports:
       - "${GRAFANA_UI_PORT}:3000"
     environment:
-      - GF_PLUGINS_PREINSTALL_SYNC=marcusolsson-dynamictext-panel
+      - GF_PLUGINS_PREINSTALL_SYNC=marcusolsson-dynamictext-panel,yesoreyeram-infinity-datasource
       - GF_AUTH_ANONYMOUS_ENABLED=true
       - GF_AUTH_ANONYMOUS_ORG_ROLE=Admin
       # SET UP THE SECURITY TOKEN AUTOMATICALLY ON BOOT HERE:

@@ -93,8 +93,8 @@ if (!document.getElementById('mermaid-flow-keyframes')) {
   document.head.appendChild(style);
 }
 
-import("https://esm.sh/mermaid").then(({ default: mermaid }) => {
-  mermaid.initialize({ startOnLoad: true });
+import("https://esm.sh/mermaid@10.9.1").then(({ default: mermaid }) => {
+  mermaid.initialize({ startOnLoad: true, securityLevel: 'loose' });
   mermaid.run({ querySelector: ".mermaid", suppressErrors: false });
 });
 
@@ -125,8 +125,8 @@ EOT
   # PANEL 2 JAVASCRIPT: Robust Label Inspector Engine
   # -------------------------------------------------------------------------
   javascript_before_metrics = <<EOT
-import("https://esm.sh/mermaid").then(({ default: mermaid }) => {
-  mermaid.initialize({ startOnLoad: true });
+import("https://esm.sh/mermaid@10.9.1").then(({ default: mermaid }) => {
+  mermaid.initialize({ startOnLoad: true, securityLevel: 'loose' });
   mermaid.run({ querySelector: ".mermaid", suppressErrors: false });
 });
 
